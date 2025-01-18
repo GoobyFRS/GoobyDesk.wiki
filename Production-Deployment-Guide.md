@@ -62,4 +62,17 @@ subdomain.example.tld {
 
 ### Troubleshooting
 
-```sudo systemctl status goobydesk.service```
+- ```sudo systemctl status goobydesk.service```
+- ```sudo systemctl stop goobydesk.service```
+- ```sudo systemctl start goobydesk.service```
+- ```sudo systemctl restart goobydesk.service```
+
+### How To Update Production to latest version
+
+```shell
+/your/desired/path/GoobyDesk
+sudo systemctl stop goobydesk.service
+git pull origin main
+sudo systemctl start goobydesk.service
+sudo systemctl status goobydesk.service
+```
