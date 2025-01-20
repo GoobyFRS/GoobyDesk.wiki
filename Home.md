@@ -16,6 +16,15 @@ Use as few dependencies as possible. When multiple package options are available
 
 Update CHANGELOG when pushing code/function changes.
 
+When making code changes, ensure the following features work as designed....
+
+1. User tickets generate email threads.
+2. Technician can login to the dashboard.
+3. Email replies append to the notes of the tickets.json file.
+4. Closed tickets are hidden from the Dashboard but remain in the tickets.json file.
+5. Technician can successfully logout.
+6. All 3x HTML pages look "correct".
+
 ## How to Contribute
 
 No expectations are defined yet.
