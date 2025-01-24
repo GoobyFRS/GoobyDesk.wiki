@@ -16,3 +16,8 @@ This page is intended to host screenshots to be imported into the README - That 
 ## Confirmation Email Template
 
 ![FirstEmail-GHWiki](https://github.com/user-attachments/assets/9fa30684-ab70-49b9-b897-1fb106802c06)
+
+
+## Ticket Commander
+
+![TicketCommander-GHWiki](https://github.com/user-attachments/assets/0d7f315f-e542-4cad-8632-985d06476fa4)
