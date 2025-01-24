@@ -23,7 +23,10 @@ When making code changes, ensure the following features work as designed....
 3. Email replies append to the notes of the tickets.json file.
 4. Closed tickets are hidden from the Dashboard but remain in the tickets.json file.
 5. Technician can successfully logout.
-6. All 3x HTML pages look "correct".
+6. All 4x HTML pages look "correct".
+  - Index, Login, Dashboard, Ticket Commander
+7. Protected pages cannot be loaded without the session cookie
+8. Console is not logging HTTP errors
 
 ## How to Contribute
 
@@ -34,9 +37,7 @@ No expectations are defined yet.
 - HTML Form does not perform input validation
 - Replies appending to notes can get long-winded as the thread gets larger
 - The tickets.json file does not have a locking mechanism which could eventually result in data corruption
-- The system only supports one employee
 - The employee login cannot contain certain but unknown characters. "-" seems to cause issues.
-- Tickets must be manually closed. There is no automation/button/script yet.
 - The code can be fragile to changes
 - There is no visible error message when technician login fails
 - There is no visible confirmation when a ticket has been submitted.
