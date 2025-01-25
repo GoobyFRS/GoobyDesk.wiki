@@ -2,13 +2,16 @@ This page is intended to host screenshots to be imported into the README - That 
 
 ## Landing Page
 
-![LandingPage-GHWiki](https://github.com/user-attachments/assets/66267c63-5d02-4802-ac4b-32c67c8735cd)
+![LandingPage-BBPC-GHWiki](https://github.com/user-attachments/assets/bd09d8b8-8133-4e26-8e7c-904c5757bd22)
 
 ## Login
 
-![Login-GHWiki](https://github.com/user-attachments/assets/a9c86ea6-710c-468a-bd8d-6ab7020cdcb5)
+![Login-BBPC-GHWiki](https://github.com/user-attachments/assets/e1f4e543-0034-4f8b-ae68-f13a7e7b20e5)
+
 
 ## Dashboard
+
+![Dashboard-BBPC-GHWiki](https://github.com/user-attachments/assets/4c847f36-48b0-4336-b876-8156ea1023b1)
 
 ![Dashboard-GHWiki](https://github.com/user-attachments/assets/30b21d8f-e5cd-4713-a2b2-26f958db29e5)
 
