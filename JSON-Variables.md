@@ -3,9 +3,14 @@
 ```json
 [
     {
-        "tech_username": "RyanGossling",
-        "tech_authcode": "MoreLikeAGoose123",
+        "tech_username": "demouser",
+        "tech_authcode": "NoPassword123",
         "tech_type": "Technician"
+    },
+    {
+        "tech_username": "otheruser",
+        "tech_authcode": "demoPassword2020",
+        "tech_type": "DISABLED"
     }
 ]
 ```
@@ -16,14 +21,14 @@
 [
     {
         "ticket_number": "TKT-2025-0001",
-        "requestor_name": "John Doe",
-        "requestor_email": "me@example.com",
-        "subject": "Please update LT-12345abc",
-        "message": "LT12345abc needs the latest GPU drivers. Can you please install?",
+        "requestor_name": "Mom",
+        "requestor_email": "mom@example.com",
+        "ticket_subject": "First Ticket",
+        "ticket_message": "Can you help me with my computer issue?",
         "request_type": "Request",
-        "status": "Open",
-        "submission_date": "2025-01-12 10:02:30",
-        "notes": []
+        "ticket_status": "Open",
+        "submission_date": "2025-01-02 10:00:30",
+        "ticket_notes": []
     }
 ]
 ```
