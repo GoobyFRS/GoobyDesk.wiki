@@ -6,9 +6,9 @@ It features a homepage, a login page, and a dashboard. On the homepage (index.ht
 
 Once the ticket has been written, an email containing the ticket-id and original ticket are sent to the end user provided email. The email is sent from the email box defined in the ```.env``` file. 
 
-There is a background thread defined in the code that monitors the inbox for incoming replies. If a reply is detected, it is scraped and put into the notes variable in the tickets.json file. This occurs every two minutes via graceful login and logout.
+There is a background thread defined in the code that monitors the inbox for incoming replies. If a reply is detected, it is scraped and put into the notes variable in the tickets.json file. This occurs every five minutes via graceful login and logout process.
 
-The dashboard only displays open tickets. Currently no filtering option for both open and closed.
+The dashboard displays Open or In-Progress tickets.
 
 ## Code Standards
 
@@ -34,11 +34,9 @@ No expectations are defined yet.
 
 ### KNOWN LIMITATIONS AND CAVEATS
 
-- HTML Form does not perform input validation
-- Replies appending to notes can get long-winded as the thread gets larger
-- The tickets.json file does not have a locking mechanism which could eventually result in data corruption
+- HTML Form does not perform **GOOD** input validation
+- Replies appending to notes can get long-winded as the thread gets larger.
 - The employee login cannot contain certain but unknown characters. "-" seems to cause issues.
 - The code can be fragile to changes
 - There is no visible error message when technician login fails
 - There is no visible confirmation when a ticket has been submitted.
-- Cookies on the client can cause issues following a code update and application reload.
