@@ -2,25 +2,20 @@ This page is intended to host screenshots to be imported into the README - That 
 
 ## Landing Page
 
-![LandingPage-BBPC-GHWiki](https://github.com/user-attachments/assets/bd09d8b8-8133-4e26-8e7c-904c5757bd22)
+![Index-GHWiki](https://github.com/user-attachments/assets/6dfde191-1c8f-4c15-8c72-5544f06d17a9)
 
 ## Login
 
-![Login-BBPC-GHWiki](https://github.com/user-attachments/assets/e1f4e543-0034-4f8b-ae68-f13a7e7b20e5)
-
+![Login-GHWiki](https://github.com/user-attachments/assets/0d538988-e36a-4cdb-9126-bd93c1f9aa53)
 
 ## Dashboard
 
-![Dashboard-BBPC-GHWiki](https://github.com/user-attachments/assets/4c847f36-48b0-4336-b876-8156ea1023b1)
-
-![Dashboard-GHWiki](https://github.com/user-attachments/assets/30b21d8f-e5cd-4713-a2b2-26f958db29e5)
-
+![Dashboard-GHWiki](https://github.com/user-attachments/assets/b72367bd-b2f5-47bf-8b18-6e56f0a7bbe3)
 
 ## Confirmation Email Template
 
 ![FirstEmail-GHWiki](https://github.com/user-attachments/assets/9fa30684-ab70-49b9-b897-1fb106802c06)
 
-
 ## Ticket Commander
 
-![TicketCommander-GHWiki](https://github.com/user-attachments/assets/0d7f315f-e542-4cad-8632-985d06476fa4)
+![TktCommander-GHWiki](https://github.com/user-attachments/assets/2d08aa6d-35b7-44f3-8381-3d4983aee59b)
