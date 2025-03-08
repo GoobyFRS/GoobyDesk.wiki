@@ -13,6 +13,7 @@ cd /var/www/GoobyDesk
 cp example-env .env
 cp example-employee.json employee.json
 cp example-tickets.json tickets.json
+touch goobyDesk.log
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
