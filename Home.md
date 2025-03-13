@@ -14,19 +14,21 @@ The dashboard displays Open or In-Progress tickets.
 
 Use as few dependencies as possible. When multiple package options are available; use the one with the best documentation.
 
-Update CHANGELOG when pushing code/function changes.
+Update CHANGELOG when pushing code/function changes. I need to be better about this.
 
 When making code changes, ensure the following features work as designed....
 
-1. User tickets generate email threads.
-2. Technician can login to the dashboard.
-3. Email replies append to the notes of the tickets.json file.
-4. Closed tickets are hidden from the Dashboard but remain in the tickets.json file.
-5. Technician can successfully logout.
-6. All 4x HTML pages look "correct".
-  - Index, Login, Dashboard, Ticket Commander
-7. Protected pages cannot be loaded without the session cookie
-8. Console is not logging HTTP errors
+1. Technicians can login to the dashboard.
+2. Technicians can successfully logout.
+3. Protected pages cannot be loaded without the session cookies.
+4. Discord webhooks trigger on ticket creation and status changes.
+5. User tickets generate email threads.
+6. Email replies append to the notes of the tickets.json file.
+7. Technicians can append notes from Ticket-Commander.
+8. Closed tickets are hidden from the Dashboard but remain in the tickets.json file.
+9. HTML Templates render as expected.
+10. No Error, Warning, or Critical logs to the logging file during normal operation.
+11. Debug=False
 
 ## How to Contribute
 
@@ -34,9 +36,6 @@ No expectations are defined yet.
 
 ### KNOWN LIMITATIONS AND CAVEATS
 
-- HTML Form does not perform **GOOD** input validation
 - Replies appending to notes can get long-winded as the thread gets larger.
 - The employee login cannot contain certain but unknown characters. "-" seems to cause issues.
-- The code can be fragile to changes
-- There is no visible error message when technician login fails
-- There is no visible confirmation when a ticket has been submitted.
+- There is no visible error message when technician login fails.
