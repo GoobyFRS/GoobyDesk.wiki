@@ -53,11 +53,36 @@ WantedBy=multi-user.target
 
 ### Caddy Setup
 
-Append the following to your Caddyfile
+Append the following to your Caddyfile.
 
 ```shell
-subdomain.example.tld {
+subdomain.example.org {
         reverse_proxy 127.0.0.1:8000
+
+        log {
+                output file /var/log/caddy/access.log
+                format json
+        }
+}
+
+```
+
+After creating the Caddy file with logging, setup a log rotation config for the Caddy logs....
+
+```shell
+sudo nano /etc/logrotate.d/caddy
+```
+
+Append the following data to the caddy log rotation config...
+
+```txt
+/var/log/caddy/access.log {
+    size 10M
+    rotate 12
+    compress
+    missingok
+    notifempty
+    copytruncate
 }
 ```
 
