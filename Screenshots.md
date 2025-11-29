@@ -6,6 +6,8 @@ This page is intended to host screenshots to be imported into the README - That 
 
 ### Mobile Landing Page
 
+![Mobile_Landing_Page](https://github.com/user-attachments/assets/f83a13c1-e180-40e7-b911-67c866099bce)
+
 ### Login Page
 
 ![LoginPage](https://github.com/user-attachments/assets/9f31bdca-6711-49c4-90a3-829544b02194)
@@ -23,7 +25,6 @@ This page is intended to host screenshots to be imported into the README - That 
 ![Email_Template](https://github.com/user-attachments/assets/70f4e4fa-dd39-45e5-bb15-7e71a298e773)
 
 ### Discord Alert
-<img width="520" height="139" alt="Discord_Webhook_Alert" src="https://github.com/user-attachments/assets/05010365-00fe-4ad6-a3eb-807909708f04" />
 
 ![Discord_Alert](https://github.com/user-attachments/assets/05010365-00fe-4ad6-a3eb-807909708f04)
 
