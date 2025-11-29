@@ -2,6 +2,7 @@ This page is intended to host screenshots to be imported into the README - That 
 
 ### Desktop Landing Page
 <img width="1299" height="914" alt="PC_LandingPage" src="https://github.com/user-attachments/assets/f8522d2a-ef00-4604-91f8-b3ae772cc3cb" />
+[text]("https://github.com/user-attachments/assets/f8522d2a-ef00-4604-91f8-b3ae772cc3cb)
 
 ### Mobile Landing Page
 
