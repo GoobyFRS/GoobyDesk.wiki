@@ -16,7 +16,11 @@ Without a valid employee.json file defined, the application cannot be logged int
 
 ### Error Code 108 - CF_TURNSTILE_SITE_KEY Missing
 
+Required for Brute Force Protection. Hopefully not required on v1.0+ releases.
+
 ### Error Code 109 - CF_TURNSTILE_SECRET_KEY Missing
+
+Required for Brute Force Protection. Hopefully not required on v1.0+ releases.
 
 ### Error Code 110 - EMAIL_ENABLED not defined.
 
