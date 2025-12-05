@@ -18,7 +18,7 @@ This page is intended to host screenshots to be imported into the README - That 
 
 ### Ticket Commander View
 
-![Ticket_Commander](https://github.com/user-attachments/assets/f75c2076-5fa8-4c41-be83-c1151991f8c5)
+Placeholder
 
 ### Email Template
 
