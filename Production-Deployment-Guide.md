@@ -5,21 +5,20 @@ This document will guide you through the process of deploying GoobyDesk for prod
 I will not be providing security or basic setup guidance. Your VPS maintenance is on you.
 
 ```shell
-sudo mkdir /your/desired/path
-sudo chown caddy /your/desired/path
-cd /your/desired/path
-git clone https://github.com/GoobyFRS/GoobyDesk.git
+sudo mkdir /var/www/GoobyDesk
+sudo chown caddy /var/www/GoobyDesk
 cd /var/www/GoobyDesk
-cp example-env .env
-cp example-employee.json employee.json
-cp example-tickets.json tickets.json
-touch goobyDesk.log
+git clone https://github.com/GoobyFRS/GoobyDesk.git
+cp example_env .env
+cp example_employee.json employee.json
+cp example_tickets.json tickets.json
+touch /var/log/goobydesk.log
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-**BEFORE YOU CONTINUE FORWARD YOU SHOULD ASSIGN CORRECT VARIABLE IN THE DOTENV (.env) FILE AND UPDATE employee.json WITH THE DESIRED LOGIN CREDENTIALS**
+**BEFORE YOU CONTINUE FORWARD YOU SHOULD ASSIGN CORRECT VARIABLE IN THE DOTENV (.env) FILE, UPDATE ```employee.json``` WITH THE DESIRED LOGIN CREDENTIALS, AND VERIFY THE CONTENT OF THE CORE_CONFIGURATION.YML FILE**
 
 **RUN THE APPLICATION AS IS TO ENSURE NO ERRORS APPEAR IN THE TERMINAL** ```python3 ./app.py``` **CTRL+C** to quit.
 
@@ -27,7 +26,7 @@ pip install -r requirements.txt
 
 **NOW YOU MAY CONTINUE**
 
-### Gunicorn Setup
+### GUNICORN Setup
 
 Create a systemd service for Gunicorn. By default Gunicorn will use port 8000.
 
@@ -43,9 +42,9 @@ After=network.target
 [Service]
 User=yourUsername
 Group=www-data
-WorkingDirectory=/your/desired/path/GoobyDesk
-Environment="PATH=/your/desired/path/GoobyDesk/venv/bin"
-ExecStart=/your/desired/path/GoobyDesk/venv/bin/gunicorn -w 3 -b 127.0.0.1:8000 app:app
+WorkingDirectory=/var/www/GoobyDesk
+Environment="PATH=/var/www/GoobyDesk/venv/bin"
+ExecStart=/var/www/GoobyDesk/venv/bin/gunicorn -w 3 -b 127.0.0.1:8000 app:app
 
 [Install]
 WantedBy=multi-user.target
@@ -73,7 +72,7 @@ After creating the Caddy file with logging, setup a log rotation config for the 
 sudo nano /etc/logrotate.d/caddy
 ```
 
-Append the following data to the caddy log rotation config...
+Append the following data to the Caddy log rotation config...
 
 ```txt
 /var/log/caddy/access.log {
