@@ -24,6 +24,10 @@ This page is intended to host screenshots to be imported into the README - That 
 
 ![Email_Template](https://github.com/user-attachments/assets/70f4e4fa-dd39-45e5-bb15-7e71a298e773)
 
+### Slack Alert
+
+Image coming soon.
+
 ### Discord Alert
 
 ![Discord_Alert](https://github.com/user-attachments/assets/05010365-00fe-4ad6-a3eb-807909708f04)
