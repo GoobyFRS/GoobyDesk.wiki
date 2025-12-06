@@ -18,7 +18,7 @@ This page is intended to host screenshots to be imported into the README - That 
 
 ### Ticket Commander View
 
-<img width="623" height="796" alt="Ticket-View" src="https://github.com/user-attachments/assets/bd0a8798-7cff-455b-8563-1dd0b77a9e2b" />
+![Ticket_Commander_View](https://github.com/user-attachments/assets/bd0a8798-7cff-455b-8563-1dd0b77a9e2b)
 
 ### Email Template
 
