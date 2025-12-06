@@ -91,6 +91,7 @@ Append the following data to the Caddy log rotation config...
 - ```sudo systemctl stop goobydesk.service```
 - ```sudo systemctl start goobydesk.service```
 - ```sudo systemctl restart goobydesk.service```
+- ```tail -n 25 /var/log/goobydesk.log```
 
 ### How To Update Production to latest version
 
