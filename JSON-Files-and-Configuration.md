@@ -1,3 +1,5 @@
+This page serves as a reference for file content, but may be removed in the future due to not really having a good purpose.
+
 ## employee.json values
 
 ```json
