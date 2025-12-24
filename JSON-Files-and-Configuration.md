@@ -21,7 +21,7 @@ The employee.json file is used to define and control user login. Version v0.7.5 
 
 ## Tickets JSON
 
-After Closure, ClosedBy and close_date variables are assigned.
+After a Ticket is closed, closed_by and closure_date variables are assigned.
 
 ```json
 [
