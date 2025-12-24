@@ -2,14 +2,15 @@ This page serves as a reference for file content, but may be removed in the futu
 
 ## Employee JSON
 
-The employee.json file is used to define and control user login. Version v0.7.5 implemented Password Hashing with auto-migration. Initial login is defined with 'tech_authcode' and is then salted.
+The employee.json file is used to define and control user login. Version v0.7.5 implemented Password Hashing with auto-migration. Initial login is defined with 'tech_authcode' and is then salted during the first user login. This operation is written to the logs.
 
 ```json
 [
     {
         "tech_username": "demouser",
         "tech_authcode": "NoPassword123",
-        "tech_type": "Technician"
+        "tech_type": "Technician",
+        "password_hash": "$123abc..."
     },
     {
         "tech_username": "otheruser",
@@ -34,7 +35,10 @@ After a Ticket is closed, closed_by and closure_date variables are assigned.
         "request_type": "Request",
         "ticket_status": "Open",
         "submission_date": "2025-01-02 10:00:30",
-        "ticket_notes": []
+        "ticket_notes": ["This is a note"]
+        "closed_by": "demouser",
+        "closure_date": "2025-12-24 01:50:03"
+
     }
 ]
 ```
@@ -54,7 +58,7 @@ employee_file: "./employee.json"
 # Logging
 logging:
   level: "INFO"    # Valid: DEBUG, INFO, WARNING, ERROR, CRITICAL
-  file: "var/log/goobydesk.log"
+  file: "/var/log/goobydesk.log"
 
 # Email System
 email:
