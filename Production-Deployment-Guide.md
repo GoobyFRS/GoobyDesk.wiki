@@ -40,7 +40,7 @@ Description=Gunicorn Instance serving GoobyDesk
 After=network.target
 
 [Service]
-User=yourUsername
+User=$USER
 Group=www-data
 WorkingDirectory=/var/www/GoobyDesk
 Environment="PATH=/var/www/GoobyDesk/venv/bin"
