@@ -1,6 +1,8 @@
 This page serves as a reference for file content, but may be removed in the future due to not really having a good purpose.
 
-## employee.json values
+## Employee JSON
+
+The employee.json file is used to define and control user login. Version v0.7.5 implemented Password Hashing with auto-migration. Initial login is defined with 'tech_authcode' and is then salted.
 
 ```json
 [
@@ -17,7 +19,9 @@ This page serves as a reference for file content, but may be removed in the futu
 ]
 ```
 
-## tickets.json values
+## Tickets JSON
+
+After Closure, ClosedBy and close_date variables are assigned.
 
 ```json
 [
@@ -36,6 +40,8 @@ This page serves as a reference for file content, but may be removed in the futu
 ```
 
 ## core_configuration.yml
+
+Future versions will ship with template_configuration.yml and it will be copied to core_configuration.yml using a build script.
 
 ```yml
 # ==========================================
