@@ -3,14 +3,14 @@
 This document will guide you through the process of deploying GoobyDesk for production use on a VPS. This has been tested on Linode and Oracle OCI.
 
 ```shell
-sudo mkdir /var/www/GoobyDesk
-sudo chown caddy /var/www/GoobyDesk
-cd /var/www/GoobyDesk
+cd /var/www/
 git clone https://github.com/GoobyFRS/GoobyDesk.git
+sudo chown caddy /var/www/GoobyDesk
+sudo mkdir /var/www/GoobyDesk/my_data
 cp example_dotenv .env
-cp example_employee.json employee.json
-cp example_tickets.json tickets.json
-cp template_configuration.yml core_configuration.yml
+cp example_employee.json my_data/employee.json
+cp example_tickets.json my_data/tickets.json
+cp template_configuration.yml my_data/core_configuration.yml
 touch /var/log/goobydesk.log
 python3 -m venv venv
 source venv/bin/activate
