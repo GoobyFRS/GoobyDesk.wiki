@@ -25,10 +25,12 @@ When making code changes, ensure the following features work as designed....
 
 ### How to Contribute
 
-No expectations are defined yet.
+Please start with a branch from main. Fork-it. The code must be clear, unobfuscated, and easy to follow. Verify all core functions plus the 'net new' work as expected. Update the BUILDID to include your username. Open a Pull Request.
+
+AI code is acceptable if it's human friendly and makes logical sense.
 
 ### KNOWN LIMITATIONS AND CAVEATS
 
 - Replies appending to notes can get long-winded as the thread gets larger.
 - The employee login cannot contain certain but unknown characters. "-" seems to cause issues.
-- There is no visible error message when technician login fails.
+- Email Checker always returns false.
