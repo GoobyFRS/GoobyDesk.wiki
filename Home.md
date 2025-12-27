@@ -13,11 +13,9 @@ Update CHANGELOG when pushing code/function changes. I need to be better about t
 When making code changes, ensure the following features work as designed....
 
 1. Technicians can login to the dashboard.
-2. Technicians can successfully logout.
 3. Protected pages cannot be loaded without the session cookies.
-4. Chat Platform Webhooks (**Discord and Slack**) work as expected.
+4. Chat Platform Webhooks 
 5. User tickets can generate email threads.
-6. Email replies append to the notes of the ```tickets.json``` file.
 7. Technicians can append notes from Ticket-Commander.
 8. HTML Templates render as expected.
 9. No Error, Warning, or Critical logs to the logging file during normal operation.
