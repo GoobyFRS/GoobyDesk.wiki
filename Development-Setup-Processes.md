@@ -11,11 +11,6 @@ CTRL+C to break. ```deactivate``` to clean up.
 
 ### Windows Project Setup
 
-1. Comment out ```import fcntl``` line 11.
-2. Comment out ```load_tickets``` lines 44-60.
-3. Uncomment top ```load_tickets```. lines 35 - 42.
-4. Enable Debugging at EOF.
-
 ```shell
 python -m venv venv
 venv\Scripts\activate
