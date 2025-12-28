@@ -57,7 +57,28 @@ Append the following to your Caddyfile.
 ```shell
 subdomain.example.org {
         reverse_proxy 127.0.0.1:8000
-
+        
+        # Security headers
+        header {
+                # Remove server identification
+                -Server
+                
+                # HSTS - Force HTTPS (Caddy handles this well at the edge)
+                Strict-Transport-Security "max-age=600; includeSubDomains; preload"
+                
+                # Prevent clickjacking
+                X-Frame-Options "DENY"
+                
+                # Prevent MIME type sniffing
+                X-Content-Type-Options "nosniff"
+                
+                # Enable browser XSS protection
+                X-XSS-Protection "1; mode=block"
+                
+                # Control referrer information
+                Referrer-Policy "strict-origin-when-cross-origin"
+        }
+        
         log {
                 output file /var/log/caddy/access.log
                 format json
