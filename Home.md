@@ -1,8 +1,9 @@
 ## Welcome to the GoobyDesk Documentation Wiki on GitHub.
 
-GoobyDesk is a simple, lightweight, database-less service desk for Home Labbers, Families, and very Small Businesses.
+The Ultimate Simple, Lightweight, Databaseless Service Desk for Home Labbers, Families, and small Managed IT Services Providers (MSP).
 
-It features a homepage, a login page, and a dashboard. On the homepage (index.html) external users can submit a ticket. When a user submits a ticket, the content is written to a local ```tickets.json``` file. The dashboard displays Open or In-Progress tickets. Closed Tickets are retained but not visible outside the ```tickets.json``` file at this time.
+
+GoobyDesk is a Python3, Flask-based web application. It features a homepage, a login page, and a dashboard. On the homepage (index.html) external users can submit a ticket. When a user submits a ticket, the content is written to a local ```tickets.json``` file. The dashboard displays Open or In-Progress tickets. Closed Tickets are retained but not visible outside the ```tickets.json``` file at this time.
 
 ## Code Standards
 
