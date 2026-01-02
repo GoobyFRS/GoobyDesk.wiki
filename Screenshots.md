@@ -27,6 +27,8 @@ This page is intended to host screenshots to be imported into the README - That 
 ### Slack Alert
 
 Image coming soon.
+<img width="561" height="80" alt="slack_notification" src="https://github.com/user-attachments/assets/7145d95c-7db6-47f9-9eb5-bc11fb499162" />
+
 
 ### Discord Alert
 
