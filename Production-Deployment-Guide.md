@@ -1,4 +1,8 @@
-## Debian 12 Setup Process
+## First Time Deploy Script (Automated)
+
+Not yet defined.
+
+## Debian 12 Setup Process (Manual)
 
 This document will guide you through the process of deploying GoobyDesk for production use on a VPS. This has been tested on Linode and Oracle OCI.
 
@@ -17,14 +21,6 @@ source venv/bin/activate
 pip install -r requirements.txt
 deactivate
 ```
-
-**BEFORE YOU CONTINUE FORWARD YOU SHOULD ASSIGN CORRECT VARIABLE IN THE DOTENV (.env) FILE, UPDATE ```employee.json``` WITH THE DESIRED LOGIN CREDENTIALS, AND VERIFY THE CONTENT OF THE CORE_CONFIGURATION.YML FILE**
-
-**RUN THE APPLICATION AS IS TO ENSURE NO ERRORS APPEAR IN THE TERMINAL** ```python3 ./app.py``` **CTRL+C** to quit.
-
-**VALIDATE GUNICORN WORKS** ```gunicorn --bind 127.0.0.1:8000 app:app```**CTRL+C** to quit.
-
-**NOW YOU MAY CONTINUE**
 
 ### GUNICORN Setup
 
@@ -64,7 +60,7 @@ subdomain.example.org {
                 -Server
                 
                 # HSTS - Force HTTPS (Caddy handles this well at the edge)
-                Strict-Transport-Security "max-age=600; includeSubDomains; preload"
+                Strict-Transport-Security "max-age=86400; includeSubDomains; preload"
                 
                 # Prevent clickjacking
                 X-Frame-Options "DENY"
@@ -84,10 +80,9 @@ subdomain.example.org {
                 format json
         }
 }
-
 ```
 
-After creating the Caddy file with logging, setup a log rotation config for the Caddy logs....
+After creating the Caddyfile with logging, setup a log rotation config for the Caddy logs....
 
 ```shell
 sudo nano /etc/logrotate.d/caddy
@@ -123,3 +118,11 @@ git pull origin main
 sudo systemctl start goobydesk.service
 sudo systemctl status goobydesk.service
 ```
+
+#### Uninstall GoobyDesk
+
+- Stop Service.
+- Remove applicable Caddyfile content.
+- Delete goobydesk.service daemon.
+- Delete GoobyDesk logs.
+- Delete Caddy logs.
