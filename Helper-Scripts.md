@@ -1,5 +1,9 @@
 This page is where you can learn about the files/scripts found in the helper_scripts folder.
 
+## app_secret_maker.py
+
+The only purpose of this script is to generate a secure key to encrypt cookies created by GoobyDesk. The value printed must be manually applied to your .env file.
+
 ## basic_version_upgrade.sh
 
 Must be run with sudo.
