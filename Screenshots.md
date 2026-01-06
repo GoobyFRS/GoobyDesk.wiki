@@ -1,20 +1,29 @@
 This page is intended to host screenshots to be imported into the README - That way the files are not part of the repo.
 
-### Mobile Landing Page
+### Home/Index/Ticket Submission
 
-![Mobile_Landing_Page_1](https://github.com/user-attachments/assets/55264760-3e9d-4d41-ad3a-d81eeece08fd)
+<img width="926" height="1027" alt="desktop_index" src="https://github.com/user-attachments/assets/6b521ba8-e549-48b6-8ffb-3b1739397db3" />
+
 
 ### Login Page
 
-![LoginPage_1](https://github.com/user-attachments/assets/88ecc7e4-70d5-4e4d-b57f-0acb939f6477)
+<img width="929" height="632" alt="desktop_login" src="https://github.com/user-attachments/assets/9e48b04a-92c8-4692-8340-999ecd051ba7" />
+
 
 ### Dashboard
 
-![Dashboard_1](https://github.com/user-attachments/assets/fe42f093-186b-4741-9b12-cf9166eb18b1)
+<img width="914" height="865" alt="desktop_dashboard" src="https://github.com/user-attachments/assets/b7e9025f-bf48-4981-9870-b363e9dca36d" />
+
 
 ### Ticket Commander View
 
-![Ticket_Commander_View](https://github.com/user-attachments/assets/a232b13a-c63c-4dc5-9967-2a623335d3fc)
+<img width="948" height="1032" alt="desktop_ticket_commander" src="https://github.com/user-attachments/assets/9c204797-4984-44eb-b66e-c0428f83e1c5" />
+
+
+### Reporting Module
+
+<img width="921" height="1017" alt="desktop_reporting_module" src="https://github.com/user-attachments/assets/82a579cb-c3fb-4349-a6dd-1b7744718f66" />
+
 
 ### Email Template
 
