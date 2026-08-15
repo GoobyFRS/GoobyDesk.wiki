@@ -2,7 +2,10 @@
 
 The Ultimate Simple, Lightweight, Databaseless Service Desk for Home Labbers, Families, and small Managed IT Services Providers (MSP).
 
-GoobyDesk is a Python3, Flask-based web application. It features a homepage, a login page, and a dashboard. On the homepage (index.html) external users can submit a ticket. When a user submits a ticket, the content is written to a local ```tickets.json``` file. The dashboard displays Open or In-Progress tickets.
+```txt
+default username: admin0
+default password: OpenSauce2026!
+```
 
 ## Code Standards
 
