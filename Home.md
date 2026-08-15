@@ -2,8 +2,7 @@
 
 The Ultimate Simple, Lightweight, Databaseless Service Desk for Home Labbers, Families, and small Managed IT Services Providers (MSP).
 
-
-GoobyDesk is a Python3, Flask-based web application. It features a homepage, a login page, and a dashboard. On the homepage (index.html) external users can submit a ticket. When a user submits a ticket, the content is written to a local ```tickets.json``` file. The dashboard displays Open or In-Progress tickets. Closed Tickets are retained but not visible outside the ```tickets.json``` file at this time.
+GoobyDesk is a Python3, Flask-based web application. It features a homepage, a login page, and a dashboard. On the homepage (index.html) external users can submit a ticket. When a user submits a ticket, the content is written to a local ```tickets.json``` file. The dashboard displays Open or In-Progress tickets.
 
 ## Code Standards
 
@@ -14,13 +13,13 @@ Update CHANGELOG when pushing code/function changes. I need to be better about t
 When making code changes, ensure the following features work as designed....
 
 1. Technicians can login to the dashboard.
-3. Protected pages cannot be loaded without the session cookies.
-4. Chat Platform Webhooks 
-5. User tickets can generate email threads.
-7. Technicians can append notes from Ticket-Commander.
-8. HTML Templates render as expected.
-9. No Error, Warning, or Critical logs to the logging file during normal operation.
-10. Debug=False
+1. Protected pages cannot be loaded without the session cookies.
+1. Chat Platform Webhooks
+1. User tickets can generate email threads.
+1. Technicians can append notes from Ticket-Commander.
+1. HTML Templates render as expected.
+1. No Error, Warning, or Critical logs to the logging file during normal operation.
+1. Debug=False
 
 ### How to Contribute
 
@@ -32,4 +31,3 @@ AI code is acceptable if it's human friendly and makes logical sense.
 
 - Replies appending to notes can get long-winded as the thread gets larger.
 - The employee login cannot contain certain but unknown characters. "-" seems to cause issues.
-- Email Checker always returns false.

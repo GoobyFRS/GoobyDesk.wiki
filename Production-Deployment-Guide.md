@@ -1,6 +1,14 @@
+# Production Deployment Guide
+
 ## First Time Deploy Script (Automated)
 
-Not yet defined.
+```shell
+cd /var/www/
+git clone https://github.com/GoobyFRS/GoobyDesk.git
+cd GoobyDesk/
+sudo chmod +x ./first-time-setup.sh
+sudo ./first-time-setup.sh
+```
 
 ## Debian 12 Setup Process (Manual)
 
@@ -10,12 +18,12 @@ This document will guide you through the process of deploying GoobyDesk for prod
 cd /var/www/
 git clone https://github.com/GoobyFRS/GoobyDesk.git
 sudo chown caddy /var/www/GoobyDesk
-sudo mkdir /var/www/GoobyDesk/my_data
+sudo mkdir /var/www/GoobyDesk/prod_data
 cp example_dotenv .env
-cp example_employee.json my_data/employee.json
-cp example_tickets.json my_data/tickets.json
-cp template_configuration.yml my_data/core_configuration.yml
-touch /var/log/goobydesk.log
+cp example_employee.json prod_data/employee.json
+cp example_tickets.json prod_data/tickets.json
+cp template_configuration.yml prod_data/core_configuration.yml
+sudo touch /var/log/goobydesk.log
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
