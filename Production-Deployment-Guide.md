@@ -20,12 +20,12 @@ git clone https://github.com/GoobyFRS/GoobyDesk.git
 sudo chown caddy /var/www/GoobyDesk
 sudo mkdir /var/www/GoobyDesk/prod_data
 cp example_dotenv .env
-cp seed_employee.json prod_data/employee.json
-cp example_tickets.json prod_data/tickets.json
-cp example_customer.json prod_data/customers.json
-cp example_hr_file.json prod_data/hr_file.json
-cp example_changes.json prod_data/changes.json
-cp template_configuration.yml prod_data/configuration.yml
+cp example_data/seed_employee.json prod_data/employee.json
+cp example_data/example_tickets.json prod_data/tickets.json
+cp example_data/example_customer.json prod_data/customers.json
+cp example_data/example_hr_file.json prod_data/hr_file.json
+cp example_data/example_changes.json prod_data/changes.json
+cp example_data/template_configuration.yml prod_data/configuration.yml
 sudo touch /var/log/goobydesk.log
 python3 -m venv venv
 source venv/bin/activate
