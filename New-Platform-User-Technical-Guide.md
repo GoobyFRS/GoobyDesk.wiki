@@ -1,5 +1,3 @@
-# New Employee Login Provisioning
-
 When creating an employee with login access enabled, GoobyDesk writes two records:
 
 1. The HR profile goes into `HrStore`.
