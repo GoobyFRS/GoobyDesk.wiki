@@ -1,6 +1,6 @@
 # New Employee Login Provisioning
 
-When creating a new employee, GoobyDesk now writes two records:
+When creating an employee with login access enabled, GoobyDesk writes two records:
 
 1. The HR profile goes into `HrStore`.
 2. The auth record goes into `EmployeeStore`.
@@ -16,7 +16,7 @@ That helper uses:
 - `_map_hr_role_to_auth_payload()` to convert the HR role into login roles.
 - `_build_employee_auth_record()` to build the auth payload.
 
-If auth save fails, the HR record is rolled back.
+If provisioning fails after the HR record is saved, the handler attempts to remove that HR record. The two files are not updated transactionally: a failure after the auth save can leave an auth record behind.
 
 ## Variables
 
@@ -40,3 +40,7 @@ If auth save fails, the HR record is rolled back.
 - The auth username must be 3-32 characters.
 - Allowed characters are letters, digits, `_`, and `-`.
 - The login page accepts the new auth record using `tech_username`.
+- The generated password is shown once, but is not configured to expire and the application does not enforce a password change. Share it securely.
+- The provisioning password is flashed through Flask's session. Flask's default session cookie is signed, not encrypted; do not treat it as confidential storage.
+- Editing the HR profile does not synchronize changes to the separate auth record. Deleting the HR profile attempts to remove the matching auth record.
+- The password-reset route requires `admin` in its decorator, but managers also pass because of the global bypass. It updates the auth record and displays the generated password once.
