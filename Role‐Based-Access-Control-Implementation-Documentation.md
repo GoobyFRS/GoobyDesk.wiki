@@ -1,5 +1,3 @@
-# Role-Based Access Control (RBAC)
-
 GoobyDesk uses a lightweight, session-based RBAC model. Roles are assigned to an employee's auth record and are copied into the Flask session at login. Access decisions are enforced per-route via the `@role_required(...)` decorator (`local_handlers/auth_decorators.py`).
 
 ## Roles
