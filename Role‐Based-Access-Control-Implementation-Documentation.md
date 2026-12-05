@@ -8,10 +8,10 @@ GoobyDesk uses a lightweight, session-based RBAC model. Roles are assigned to an
 | --- | --- | --- |
 | `ROLE_ITSM_TECH` | `itsm_technician` | Works tickets, changes, CRM, and service IDs |
 | `ROLE_HR_TECH` | `hr_technician` | Manages employee/HR records |
-| `ROLE_MANAGER` | `manager` | Elevated, cross-module access |
-| `ROLE_ADMIN` | `admin` | Full access, including sensitive HR actions |
+| `ROLE_MANAGER` | `manager` | Elevated, cross-module access, including password resets |
+| `ROLE_ADMIN` | `admin` | Elevated, cross-module access, including sensitive HR actions |
 
-A single employee may hold multiple roles; roles are stored as a list on the employee's auth record and are set during HR account provisioning (`blueprints/hr_module.py`, `HR_ROLE_MAP`).
+A single auth record may contain multiple roles; the HR provisioning form maps its selected role to one role (`blueprints/hr_module.py`, `HR_ROLE_MAP`). Changes to an auth record are not reflected in an existing session until the user signs in again.
 
 ## How Access Is Checked
 
@@ -32,19 +32,24 @@ A single employee may hold multiple roles; roles are stored as a list on the emp
 | Changes (`changes_module.py`) | Dashboard, submit new, CSV export | `itsm_technician` |
 | CRM (`crm_module.py`) | Dashboard, new/edit customer, worknotes | `itsm_technician` |
 | Service IDs (`serviceid_module.py`) | Dashboard, submit new | `itsm_technician` |
+| APPIDs (`appid_module.py`) | Dashboard, create, edit, import, export, delete | `itsm_technician` |
 | HR (`hr_module.py`) | Dashboard, new/edit employee | `hr_technician` |
 | HR (`hr_module.py`) | Reset employee password | `admin` |
 | Reports (`reports_module.py`) | Dashboard, CSV export | `*` (any authenticated user) |
 
-Because Admins and Managers bypass explicit role checks, they can access every module above regardless of the table.
+Admins and Managers bypass the decorator's explicit role checks, **including the password-reset route**. There is an additional check inside the HR add-note route: it requires `hr_technician` or `admin`, so a manager without either role receives 403 there despite the decorator bypass. Public ticket and media forms, inbound API endpoints, and `/debug/routes` do not use this decorator.
+
+The HR edit form updates the HR profile, not the separate authentication record. Do not assume changing a profile role, lock, or login flag changes existing login access. Likewise, the login and password-reset flows do not enforce a password change on first use.
+
+The employee-creation route is available to HR technicians and accepts `admin` or `manager` as the provisioned role. An HR technician can therefore create an elevated login. Deleting an HR profile also removes a matching auth record. Restrict HR access accordingly.
 
 ## Session Fields
 
-- `session["technician"]` — logged-in username
+- `session["technician"]` — logged-in username (the decorator also recognizes `session["user_id"]`)
 - `session["roles"]` — list of role strings for the current session
 
 ## Notes for Contributors
 
 - Always use the `ROLE_*` constants from `local_handlers/auth_decorators.py` rather than hardcoded role strings, so role names stay consistent.
 - Use `require_all=True` only when a route genuinely needs every listed role; the default is "any of".
-- New sensitive actions (e.g., password resets, account unlocks) should default to `ROLE_ADMIN` rather than a broader role.
+- A `ROLE_ADMIN` decorator alone does not exclude managers because of the global bypass. Sensitive actions that must exclude managers need an additional explicit check or a change to the authorization policy.
