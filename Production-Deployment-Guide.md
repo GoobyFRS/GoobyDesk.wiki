@@ -1,10 +1,9 @@
-These notes describe the files and runtime behavior at [source revision `37f8db6`](https://github.com/GoobyFRS/GoobyDesk/tree/37f8db6f6c29a5d3eeabea6dce4293f8e0e3d6c2). Review the limitations below before exposing the service. They are not a guarantee of production readiness.
+Review the limitations below before exposing the service. They are not a guarantee of production readiness.
 
 ## Important limitations
 
-- The inbound webhook endpoints have no application authentication. Restrict them at the reverse proxy or network boundary to trusted senders.
-- The JSON store uses per-instance, in-process locks, not a shared lock across store instances or processes. Concurrent writes can lose updates even though individual file replacements are atomic. The included installer configures three Gunicorn workers; reducing workers reduces concurrency but does not guarantee safe writes. Back up the data and evaluate this risk before use.
-- With email enabled, each application process starts an IMAP polling thread, but the thread calls Flask-context-dependent code without an application context. Reply ingestion is not reliable in this revision.
+- Each inbound webhook needs its own secret in `.env`. Without it, that endpoint rejects every request with `401`. See [Webhooks](Webhook-Documentation).
+- On Linux and macOS, file locks coordinate JSON writes between Gunicorn workers. Windows has no cross-process lock, so run a single process there.
 - The employee seed contains a known administrator password hash and `must_change_password` is false. Replace the hash before starting an exposed service. Managers can also access the administrator password-reset route because of the global role bypass.
 
 ## Prepare the application
@@ -19,6 +18,7 @@ mkdir -p prod_data
 cp example_data/example_dotenv .env
 cp example_data/template_configuration.yml prod_data/configuration.yml
 cp example_data/seed_employee.json prod_data/employee_auth.json
+cp example_data/seed_api_keys.json prod_data/api_keys.json
 cp example_data/seed_tickets.json prod_data/tickets.json
 cp example_data/seed_customers.json prod_data/customers.json
 cp example_data/seed_changes.json prod_data/changes.json
@@ -30,7 +30,7 @@ venv/bin/pip install -r requirements.txt
 
 These seed files contain sample records. Review them before use; preserve existing data instead of copying seeds over an existing installation. The `core` paths in `prod_data/configuration.yml` determine the actual files used.
 
-Edit `.env`: set `FLASKAPP_SECRET_KEY` to a unique, unpredictable secret; remove or replace both sample Cloudflare Turnstile keys; and set `EMAIL_PASSWORD` if email is enabled. `TAILSCALE_WEBHOOK_KEY` appears in the example but the inbound endpoint does not validate it. Configure `prod_data/configuration.yml`, including a log file writable by the runtime user. See [Webhooks](Webhook-Documentation) for the discrepancy between the shipped webhook template and the sender's expected configuration.
+Edit `.env`: set `FLASKAPP_SECRET_KEY` to a unique, unpredictable secret; either set all three `CF_TURNSTILE_` values or leave them all blank; and set `EMAIL_PASSWORD` if email is enabled. Set `TAILSCALE_WEBHOOK_KEY`, `UPTIME_KUMA_WEBHOOK_KEY`, and `LIBRENMS_WEBHOOK_KEY` for the senders you use. Configure `prod_data/configuration.yml`, including a log file writable by the runtime user. The template enables Discord with an example URL, so set your own URL or disable it.
 
 Before starting the service, replace the `admin0` record's `password_hash` in `prod_data/employee_auth.json` with a hash of a new, unique password. From the application root, generate a hash without putting the password in the shell history:
 
@@ -44,7 +44,7 @@ Copy the resulting hash into the JSON record, keeping the surrounding JSON valid
 
 An example systemd unit is included in `example_data/goobydesk.service`, and `helper_scripts/first_time_setup.sh` generates a different unit using `127.0.0.1:8000`. Review either before use: replace `$USER` in the example unit with an actual account, create its log directories, and ensure the runtime user can read configuration and write data and logs. A systemd `User=$USER` setting does not automatically select your shell user.
 
-If using the installer, inspect it first. It may clone into `/var/www/GoobyDesk`, change ownership, create files and a systemd unit, and enable the unit; it does not start the service or configure HTTPS. It only copies some seed files and suppresses some copy errors, so verify all configuration, permissions, and seed files afterward. The script's generated unit uses three workers, with the concurrency risk noted above.
+If using the installer, inspect it first. It creates a dedicated `goober` system account, checks out a pinned revision into `/var/www/GoobyDesk`, copies the configuration and seed files without overwriting existing ones, restricts permissions, and creates and enables a systemd unit with three workers. It stops on errors. It does not start the service or configure HTTPS. The pinned revision can be older than `main`; set `GOOBYDESK_SOURCE_REVISION` to a full commit SHA on `main` to install another one.
 
 Configure the reverse proxy to terminate HTTPS and forward to the chosen Gunicorn listener. The included example unit uses a Unix socket; the installer-generated unit uses TCP on `127.0.0.1:8000`. Do not expose Gunicorn directly. Session cookies are marked secure, so HTTPS is required for normal browser login.
 
